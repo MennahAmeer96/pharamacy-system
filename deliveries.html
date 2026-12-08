@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery orders · PharmaDesk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <p class="date" id="today"></p>
+          <h1>Delivery orders</h1>
+          <p>Build the invoice, enter the driver's name, send it out.</p>
+        </div>
+
+      </header>
+
+      <div class="body">
+        <div class="col">
+          <!-- Search -->
+          <section class="card">
+            <div class="card-head"><h2>Find medicine</h2></div>
+            <div class="field">
+              <label for="search-input">Search by name or code</label>
+              <input id="search-input" type="text" placeholder="Name or code number" autocomplete="off">
+            </div>
+            <div id="search-results"></div>
+          </section>
+
+          <!-- Pending deliveries -->
+          <section class="card" id="pending-card">
+            <div class="card-head"><h2>Pending deliveries</h2><span class="count" id="pending-count">0 OPEN</span></div>
+            <div id="pending-list"></div>
+          </section>
+        </div>
+
+        <!-- Invoice -->
+        <section class="card invoice-card">
+          <div class="card-head"><h2>Invoice</h2><span class="mono muted" id="invoice-no">#</span></div>
+          <div id="invoice-lines"></div>
+          <div id="invoice-alerts"></div>
+
+          <!-- Shown only when the invoice has a prescription (Rx) medicine -->
+          <div id="rx-block" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
+            <span class="rx-label" id="rx-label"></span>
+            <div class="form-row">
+              <div class="field"><label for="patient-name">Patient name</label><input id="patient-name" type="text" placeholder="Patient name"></div>
+              <div class="field"><label for="doctor-name">Doctor name</label><input id="doctor-name" type="text" placeholder="Doctor name"></div>
+            </div>
+          </div>
+
+          <div class="invoice-options">
+
+            <div class="field">
+              <label>Payment</label>
+              <div class="segmented" id="payment">
+                <button class="active" data-value="cash">Cash</button>
+                <button data-value="card">Card</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Driver name: only for delivery orders -->
+          <div class="field " id="driver-block">
+            <label for="driver-name">Driver name</label>
+            <input id="driver-name" type="text" placeholder="Driver name">
+          </div>
+
+          <div id="invoice-error"></div>
+          <div class="total-row">
+            <span class="label" id="total-items">Total · 0 items</span>
+            <span class="amount" id="total-amount">EGP 0</span>
+          </div>
+          <button class="btn btn-primary btn-block" id="checkout-btn" disabled>Complete sale</button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/deliveries.js"></script>
+</body>
+</html>

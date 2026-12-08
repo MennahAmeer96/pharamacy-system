@@ -1,0 +1,267 @@
+/* ============================================================
+   PharmaDesk – one stylesheet for every page.
+   Colors come from the Figma variables (see :root below).
+   ============================================================ */
+
+/* ---------- 1. Design tokens (Figma variables) ---------- */
+:root {
+  --bg-paper: #f5f2ea;      /* page background */
+  --bg-surface: #fffdf8;    /* cards, inputs */
+  --bg-sunken: #ede8dc;     /* segmented controls, neutral tags */
+  --line: #e2dccd;          /* borders */
+  --ink-primary: #16231e;   /* main text */
+  --ink-muted: #67706a;     /* secondary text */
+  --ink-faint: #aeb3ac;     /* placeholder text (lighter than muted) */
+  --brand-green: #1f4d3a;   /* sidebar, primary button */
+  --brand-mint: #9fd3b4;    /* accents on green */
+  --brand-on: #fffdf8;      /* text on green */
+  --status-ok: #2e7a4e;
+  --status-ok-bg: #e1f0e5;
+  --status-warn: #9a6200;
+  --status-warn-bg: #fbedcc;
+  --status-bad: #b4382a;
+  --status-bad-bg: #f7dfd9;
+
+  --font-head: "Bricolage Grotesque", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; margin: 0; }
+body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink-primary);
+  background: var(--bg-paper);
+}
+button, input, select { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 700; }
+.mono { font-family: var(--font-mono); font-weight: 500; }
+.muted { color: var(--ink-muted); }
+.hidden { display: none !important; }
+
+/* ---------- 3. App layout: sidebar (248px) + main ---------- */
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 248px; flex-shrink: 0;
+  background: var(--brand-green);
+  padding: 28px 20px 24px;
+  display: flex; flex-direction: column; gap: 6px;
+  position: sticky; top: 0; height: 100vh;
+}
+.logo { display: flex; align-items: center; gap: 10px; color: var(--brand-on);
+        font-family: var(--font-head); font-weight: 700; font-size: 20px; }
+.logo-pill { width: 34px; height: 16px; border-radius: 8px; background: var(--brand-on);
+             overflow: hidden; }
+.logo-pill::before { content: ""; display: block; width: 17px; height: 16px;
+                     background: var(--brand-mint); }
+.sidebar .menu-label { margin: 28px 0 0; font-family: var(--font-mono); font-weight: 500;
+                       font-size: 11px; color: var(--brand-mint); }
+
+/* NavItem component: Default and Active states */
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 10px;
+  color: var(--brand-on); text-decoration: none;
+  font-weight: 500; opacity: .8;
+}
+.nav-item::before { content: ""; width: 4px; height: 16px; border-radius: 2px;
+                    background: var(--brand-mint); opacity: .35; }
+.nav-item.active { background: var(--brand-on); color: var(--brand-green);
+                   font-weight: 600; opacity: 1; }
+.nav-item.active::before { background: var(--brand-green); opacity: 1; }
+
+.sidebar-spacer { flex: 1; }
+.user-box { background: rgba(255,255,255,.08); border-radius: 12px; padding: 12px 14px;
+            display: flex; flex-direction: column; gap: 2px; }
+.user-box .name { color: var(--brand-on); font-weight: 600; }
+.user-box .role { color: var(--brand-mint); font-family: var(--font-mono); font-weight: 500;
+                  font-size: 11px; text-transform: uppercase; }
+.user-box .logout { color: var(--brand-on); opacity: .7; font-size: 13px; font-weight: 500;
+                    background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.user-box .logout:hover { opacity: 1; }
+
+.main { flex: 1; min-width: 0; padding: 32px 36px; display: flex; flex-direction: column; gap: 24px; }
+.page-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.page-header .date { font-family: var(--font-mono); font-weight: 500; font-size: 11px;
+                     color: var(--ink-muted); text-transform: uppercase; }
+.page-header h1 { font-size: 30px; line-height: 1.15; }
+.page-header p { color: var(--ink-muted); }
+
+/* ---------- 4. Components from Figma ---------- */
+
+/* Card */
+.card { background: var(--bg-surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
+.card-head { display: flex; justify-content: space-between; align-items: center; }
+.card-head h2 { font-size: 18px; }
+.card-head .count { font-family: var(--font-mono); font-weight: 500; font-size: 11px; color: var(--ink-muted); }
+
+/* Button: primary / secondary / danger */
+.btn { display: inline-flex; align-items: center; justify-content: center;
+       padding: 10px 18px; border-radius: 999px; border: 1px solid transparent;
+       font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: none; }
+.btn-primary { background: var(--brand-green); color: var(--brand-on); }
+.btn-secondary { background: var(--bg-surface); border-color: var(--line); color: var(--ink-primary); }
+.btn-danger { background: var(--status-bad-bg); color: var(--status-bad); }
+.btn-block { width: 100%; padding: 12px 18px; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+
+/* Input: label + field */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label, .field .field-label { font-size: 12px; font-weight: 500; color: var(--ink-muted); }
+.field input, .field select {
+  background: var(--bg-surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 11px 14px; font-size: 14px; width: 100%; outline: none;
+}
+.field input:focus, .field select:focus { border-color: var(--brand-green); }
+.field input::placeholder { color: var(--ink-faint); }
+
+/* Input with an icon button inside (password eye) */
+.input-wrap { position: relative; }
+.input-wrap input { padding-right: 44px; }
+.eye-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+           background: none; border: 0; padding: 6px; cursor: pointer; color: var(--ink-muted);
+           display: flex; border-radius: 8px; }
+.eye-btn:hover { color: var(--ink-primary); }
+
+/* Tag: ok / warn / bad / neutral (the dot is a ::before circle) */
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+       font-family: var(--font-mono); font-weight: 500; font-size: 11px; white-space: nowrap; }
+.tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.tag-ok { background: var(--status-ok-bg); color: var(--status-ok); }
+.tag-warn { background: var(--status-warn-bg); color: var(--status-warn); }
+.tag-bad { background: var(--status-bad-bg); color: var(--status-bad); }
+.tag-neutral { background: var(--bg-sunken); color: var(--ink-muted); }
+
+/* Alert: coloured bar on the left */
+.alert { display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; font-size: 13px; }
+.alert::before { content: ""; width: 3px; border-radius: 2px; background: currentColor; flex-shrink: 0; }
+.alert strong { display: block; font-weight: 600; }
+.alert p { color: var(--ink-primary); }
+.alert-bad { background: var(--status-bad-bg); color: var(--status-bad); }
+.alert-warn { background: var(--status-warn-bg); color: var(--status-warn); }
+.alert-ok { background: var(--status-ok-bg); color: var(--status-ok); }
+
+/* StatCard */
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stat-card { background: var(--bg-surface); border: 1px solid var(--line); border-radius: 14px;
+             padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.stat-card .label { font-size: 12px; font-weight: 500; color: var(--ink-muted); }
+.stat-card .value { font-family: var(--font-head); font-weight: 700; font-size: 28px; line-height: 1.2; }
+.stat-card .note { font-family: var(--font-mono); font-weight: 500; font-size: 11px; color: var(--ink-muted); }
+
+/* Segmented control */
+.segmented { display: inline-flex; gap: 4px; padding: 4px; background: var(--bg-sunken); border-radius: 999px; }
+.segmented button { border: 0; background: none; padding: 6px 14px; border-radius: 999px;
+                    font-size: 13px; font-weight: 500; color: var(--ink-muted); cursor: pointer; }
+.segmented button.active { background: var(--bg-surface); color: var(--ink-primary); font-weight: 600;
+                           box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+
+/* Placeholder box used by pages that are not built yet */
+.placeholder { border: 1px dashed var(--line); border-radius: 16px; padding: 40px;
+               text-align: center; color: var(--ink-muted); }
+
+/* ---------- 4b. Page building blocks ---------- */
+
+/* Two-column body: a growing column + a fixed-width side card */
+.body { display: flex; gap: 24px; align-items: flex-start; }
+.grow { flex: 1; min-width: 0; }
+.col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.side-card { width: 340px; flex-shrink: 0; }
+.invoice-card { width: 460px; flex-shrink: 0; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.form-row { display: flex; gap: 12px; }
+.form-row .field { flex: 1; min-width: 0; }
+.toolbar { display: flex; gap: 12px; align-items: flex-end; }
+.toolbar .field { flex: 1; }
+.small-note { font-family: var(--font-mono); font-weight: 500; font-size: 11px; color: var(--ink-muted); text-transform: uppercase; }
+.empty { color: var(--ink-muted); font-size: 13px; padding: 4px 0; }
+
+/* List row: title + small mono line on the left, actions on the right */
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+       padding: 12px 0; border-top: 1px solid var(--line); }
+.row .title { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+.row .sub { margin-top: 3px; font-family: var(--font-mono); font-weight: 500; font-size: 12px; color: var(--ink-muted); }
+.row-actions { display: flex; align-items: center; gap: 10px; }
+
+/* Table (Medicines, Expiry log, Users, Reports) */
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; background: var(--bg-sunken); padding: 8px 12px;
+            font-family: var(--font-mono); font-weight: 500; font-size: 11px; color: var(--ink-muted); }
+.table th:first-child { border-radius: 8px 0 0 8px; }
+.table th:last-child { border-radius: 0 8px 8px 0; }
+.table td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table .num { font-family: var(--font-mono); font-weight: 500; font-size: 13px; }
+.table .name { font-weight: 600; }
+.table .muted-num { color: var(--ink-muted); }
+.table .bad-num { color: var(--status-bad); }
+.rx-mark { margin-left: 6px; font-family: var(--font-mono); font-weight: 500; font-size: 11px; color: var(--status-warn); }
+.yes { color: var(--status-ok); }
+.btn-sm { padding: 6px 14px; font-size: 13px; }
+
+/* Invoice (Sales + Deliveries) */
+.line { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        padding: 10px 0; border-bottom: 1px solid var(--line); }
+.line .title { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.line .sub { margin-top: 2px; font-family: var(--font-mono); font-weight: 500; font-size: 11px; color: var(--ink-muted); }
+.line-right { display: flex; align-items: center; gap: 16px; }
+.line-price { width: 80px; text-align: right; font-family: var(--font-mono); font-weight: 500; font-size: 14px; }
+.stepper { display: inline-flex; align-items: center; gap: 4px; background: var(--bg-sunken);
+           border-radius: 999px; padding: 2px 4px; }
+.stepper button { border: 0; background: none; width: 26px; height: 26px; border-radius: 50%;
+                  font-size: 15px; font-weight: 600; color: var(--ink-muted); cursor: pointer; }
+.stepper button:disabled { opacity: .3; cursor: not-allowed; }
+.stepper span { min-width: 16px; text-align: center; font-family: var(--font-mono); font-weight: 500; font-size: 13px; }
+.rx-label { font-family: var(--font-mono); font-weight: 500; font-size: 11px; color: var(--status-warn); text-transform: uppercase; }
+.invoice-options { display: flex; gap: 16px; flex-wrap: wrap; }
+.total-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+.total-row .label { font-weight: 500; color: var(--ink-muted); }
+.total-row .amount { font-family: var(--font-mono); font-weight: 500; font-size: 28px; }
+
+/* Best sellers bars (Reports) */
+.bar-row { display: flex; align-items: center; gap: 14px; padding: 6px 0; }
+.bar-row .name { width: 120px; flex-shrink: 0; }
+.bar-row .track { flex: 1; height: 12px; background: var(--bg-sunken); border-radius: 6px; overflow: hidden; }
+.bar-row .bar { height: 12px; border-radius: 6px; background: var(--brand-mint); }
+.bar-row.first .name { font-weight: 600; }
+.bar-row.first .bar { background: var(--brand-green); }
+.bar-row .units { width: 30px; text-align: right; font-family: var(--font-mono); font-weight: 500; font-size: 13px; }
+
+/* ---------- 5. Login page ---------- */
+.login { display: flex; min-height: 100vh; }
+.login-brand {
+  width: 640px; flex-shrink: 0; background: var(--brand-green); color: var(--brand-on);
+  padding: 56px 64px; display: flex; flex-direction: column; gap: 18px;
+  position: relative; overflow: hidden;
+}
+.login-brand .big-rx { position: absolute; left: 300px; top: -60px; font-family: var(--font-head);
+                       font-weight: 700; font-size: 420px; line-height: 1; color: var(--brand-mint);
+                       opacity: .07; user-select: none; }
+.login-brand > * { position: relative; }
+.login-brand .eyebrow { font-family: var(--font-mono); font-weight: 500; font-size: 12px; color: var(--brand-mint); margin-top: auto; }
+.login-brand h1 { font-size: 60px; line-height: 1; }
+.login-brand .lead { max-width: 440px; font-size: 16px; opacity: .8; }
+.login-brand .chips { display: flex; gap: 8px; }
+.login-brand .chip { border: 1px solid var(--brand-mint); color: var(--brand-mint); border-radius: 999px;
+                     padding: 6px 12px; font-family: var(--font-mono); font-weight: 500; font-size: 11px; }
+.login-brand .footer { margin-top: 40px; font-family: var(--font-mono); font-weight: 500; font-size: 11px; color: var(--brand-mint); }
+
+.login-side { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.login-card { width: 420px; max-width: 100%; background: var(--bg-surface); border: 1px solid var(--line);
+              border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+.login-card h2 { font-size: 30px; }
+.login-card form { display: flex; flex-direction: column; gap: 16px; }
+.login-card .small { font-size: 12px; color: var(--ink-muted); }
+
+/* ---------- 6. Safety net for 1280px screens ---------- */
+@media (max-width: 1300px) {
+  .invoice-card { width: 420px; }
+  .side-card { width: 310px; }
+  .table th, .table td { padding: 10px 8px; }
+  .main { padding: 28px 24px; }
+  .login-brand { width: 520px; padding: 48px; }
+  .login-brand h1 { font-size: 50px; }
+}

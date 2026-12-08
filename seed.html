@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seed · PharmaDesk</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="main" style="max-width: 720px; margin: 0 auto;">
+    <header class="page-header">
+      <div>
+        <p class="date">ONE-TIME SETUP</p>
+        <h1>Seed the database</h1>
+        <p>Creates 4 users, 10 medicines and about 20 sample sales. Delete this page and js/seed.js afterwards.</p>
+      </div>
+    </header>
+
+    <div class="alert alert-warn">
+      <div>
+        <strong>Run this ONCE, before deploying firestore.rules</strong>
+        <p>The seed writes data without a logged-in manager, so Firestore must still be in test mode. All demo passwords are 123456 – change them afterwards.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Seed log</h2></div>
+      <div class="row-actions">
+        <button class="btn btn-primary" id="seed-btn">Run seed</button>
+        <!-- Wipes medicines, sales, damaged log and counter, then restores the demo data. Users are kept. -->
+        <button class="btn btn-danger" id="reset-btn">Reset database to seed</button>
+      </div>
+      <pre id="log" class="mono" style="font-size: 12px; white-space: pre-wrap; color: var(--ink-muted);"></pre>
+    </div>
+  </main>
+
+  <script type="module" src="js/seed.js"></script>
+</body>
+</html>

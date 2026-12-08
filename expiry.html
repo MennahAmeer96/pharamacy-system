@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expiry · PharmaDesk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <p class="date" id="today"></p>
+          <h1>Expiry watch</h1>
+          <p>Withdraw expired stock before it reaches the counter.</p>
+        </div>
+      </header>
+
+      <div id="page-alert"></div>
+
+      <!-- 4 stat cards -->
+      <div class="stat-grid" id="stats"></div>
+
+      <!-- Expired list + expiring list -->
+      <div class="two-col">
+        <section class="card">
+          <div class="card-head"><h2>Expired</h2><span id="expired-count"></span></div>
+          <div id="expired-list"></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>Expiring within 60 days</h2><span id="soon-count"></span></div>
+          <div id="soon-list"></div>
+        </section>
+      </div>
+
+      <!-- Damaged & expired log + form to log damaged stock -->
+      <div class="body">
+        <section class="card grow">
+          <div class="card-head"><h2>Damaged &amp; expired log</h2><span class="count">THIS MONTH</span></div>
+          <div id="log-table"></div>
+        </section>
+
+        <section class="card side-card">
+          <div class="card-head"><h2>Log damaged stock</h2></div>
+          <p class="muted" style="font-size: 13px;">Removes the damaged units from stock and records them.</p>
+          <form id="damaged-form" style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="field"><label for="d-med">Medicine</label><select id="d-med" required></select></div>
+            <div class="field"><label for="d-qty">Damaged quantity</label>
+              <input id="d-qty" type="number" min="1" step="1" placeholder="2" required></div>
+            <div id="d-alert"></div>
+            <button class="btn btn-primary btn-block" type="submit">Log damaged</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/expiry.js"></script>
+</body>
+</html>

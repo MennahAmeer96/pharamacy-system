@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · PharmaDesk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="login">
+
+    <!-- Left: green brand panel -->
+    <section class="login-brand">
+      <span class="big-rx">Rx</span>
+      <div class="logo"><span class="logo-pill"></span>PharmaDesk</div>
+      <p class="eyebrow">PHARMACY MANAGEMENT SYSTEM</p>
+      <h1>Every pill,<br>accounted for.</h1>
+      <p class="lead">Sales, stock and expiry dates in one place — built for the pharmacist at the counter, not the back office.</p>
+      <div class="chips">
+        <span class="chip">SALES</span><span class="chip">STOCK</span><span class="chip">EXPIRY ALERTS</span>
+      </div>
+      <p class="footer">FCI · TANTA UNIVERSITY · 2026</p>
+    </section>
+
+    <!-- Right: sign-in card -->
+    <section class="login-side">
+      <div class="login-card">
+        <h2>Sign in</h2>
+        <p class="muted">Use the account your manager created for you.</p>
+        <form id="login-form">
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" type="text" autocomplete="username" placeholder="Username" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+              <!-- Eye button: shows / hides the password text -->
+              <button type="button" class="eye-btn" id="eye-btn" aria-label="Show password">
+                <svg id="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg id="eye-closed" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="login-alert"></div>
+          <button class="btn btn-primary btn-block" id="login-btn" type="submit">Sign in</button>
+        </form>
+        <p class="small">4 roles: Pharmacist · Assistant · Accountant · Manager. Each one sees only its own pages.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <script type="module">
+    import { login, homePageFor, redirectIfLoggedIn } from "./js/auth.js";
+    import { showAlert, clearAlert } from "./js/ui.js";
+
+    const form = document.getElementById("login-form");
+    const alertBox = document.getElementById("login-alert");
+    const button = document.getElementById("login-btn");
+
+    // Eye button: switch the password field between hidden (type=password) and visible (type=text).
+    document.getElementById("eye-btn").addEventListener("click", () => {
+      const input = document.getElementById("password");
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      document.getElementById("eye-open").classList.toggle("hidden", show);
+      document.getElementById("eye-closed").classList.toggle("hidden", !show);
+      document.getElementById("eye-btn").setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+
+    // Already logged in? Skip the form and go to the user's first page.
+    redirectIfLoggedIn();
+
+    // When the form is sent: try to log in, then redirect by role; on failure show a red alert.
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearAlert(alertBox);
+      button.disabled = true;
+      try {
+        const profile = await login(
+          document.getElementById("username").value,
+          document.getElementById("password").value
+        );
+        window.location.href = homePageFor(profile.role);
+      } catch (err) {
+        showAlert(alertBox, "bad", err.message);
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

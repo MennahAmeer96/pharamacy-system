@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medicines · PharmaDesk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- SheetJS: only used by the "Export Excel" button -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <p class="date" id="today"></p>
+          <h1>Medicines</h1>
+          <p id="subtitle">Loading…</p>
+        </div>
+        <!-- Only shown to roles that may export (accountant, manager) -->
+        <button class="btn btn-secondary hidden" id="export-btn">Export Excel</button>
+      </header>
+
+      <div class="body">
+        <!-- Stock table -->
+        <section class="card grow">
+          <div class="toolbar">
+            <div class="field">
+              <label for="search-input">Search</label>
+              <input id="search-input" type="text" placeholder="Name, code or ingredient…">
+            </div>
+            <div class="segmented" id="filter">
+              <button class="active" data-value="all">All</button>
+              <button data-value="low">Low stock</button>
+              <button data-value="rx">Rx only</button>
+            </div>
+          </div>
+          <div id="table-wrap"></div>
+        </section>
+
+        <!-- Receive from supplier (hidden for the pharmacist, who is read-only) -->
+        <section class="card side-card hidden" id="receive-card">
+          <div class="card-head"><h2>Receive from supplier</h2></div>
+          <p class="muted" style="font-size: 13px;">Adds a new item, or adds quantity if the name already exists.</p>
+          <form id="receive-form" style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="field"><label for="r-name">Trade name</label>
+              <input id="r-name" type="text" placeholder="Ibuprofen Kahira 400" required></div>
+            <div class="field"><label for="r-ingredient">Active ingredient</label>
+              <input id="r-ingredient" type="text" placeholder="ibuprofen"></div>
+            <div class="form-row">
+              <div class="field"><label for="r-price">Sell price (EGP)</label>
+                <input id="r-price" type="number" min="0" step="0.01" placeholder="35" required></div>
+              <div class="field"><label for="r-qty">Quantity</label>
+                <input id="r-qty" type="number" min="1" step="1" placeholder="20" required></div>
+            </div>
+            <div class="field"><label for="r-expiry">Expiry date</label>
+              <input id="r-expiry" type="date" required></div>
+            <div class="field"><span class="field-label">Needs prescription?</span>
+              <div class="segmented" id="r-rx" style="align-self: flex-start;">
+                <button type="button" class="active" data-value="no">No</button>
+                <button type="button" data-value="yes">Yes · scheduled</button>
+              </div>
+            </div>
+            <div id="r-alert"></div>
+            <button class="btn btn-primary btn-block" type="submit">Save medicine</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/medicines.js"></script>
+</body>
+</html>

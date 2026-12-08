@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports · PharmaDesk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- SheetJS (Excel export) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <p class="date" id="today"></p>
+          <h1>Reports</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div class="row-actions">
+          <input type="month" id="month-input" class="btn btn-secondary" style="font-weight: 600;" aria-label="Month">
+          <button class="btn btn-primary" id="export-btn">Export Excel</button>
+        </div>
+      </header>
+
+      <div class="stat-grid" id="stats"></div>
+
+      <div class="two-col">
+        <!-- Best sellers (computed from the selected month's sales) -->
+        <section class="card">
+          <div class="card-head"><h2>Best sellers</h2><span class="count">UNITS · THIS MONTH</span></div>
+          <div id="best-sellers"></div>
+        </section>
+
+        <!-- Low stock (qty <= 15) -->
+        <section class="card">
+          <div class="card-head"><h2>Low stock</h2><span id="low-count"></span></div>
+          <div id="low-list"></div>
+          <p class="muted" style="font-size: 12px;">Medicines with 15 units or fewer. The assistant reorders them from the supplier.</p>
+        </section>
+      </div>
+
+      <!-- Invoices table, filterable by day (the accountant's daily review) -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Invoices</h2>
+          <div class="row-actions">
+            <label for="day-input" class="small-note">Filter by day</label>
+            <input type="date" id="day-input" class="btn btn-secondary" style="font-weight: 500;">
+            <button class="btn btn-secondary btn-sm" id="day-clear">Clear</button>
+          </div>
+        </div>
+        <div id="invoice-table"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/reports.js"></script>
+</body>
+</html>

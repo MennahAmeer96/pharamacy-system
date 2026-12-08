@@ -1,0 +1,74 @@
+rules_version = '2';
+
+// ============================================================
+// PharmaDesk security rules.
+// The role of the caller is read from users/{their uid}. Deactivated users get nothing.
+// These rules repeat the permissions of the UI, so they still hold if someone bypasses the pages.
+// ============================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- helpers ----
+    function signedIn() { return request.auth != null; }
+    function profile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+
+    // Logged in, has a profile, and the account is active.
+    function isActive() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && profile().active == true;
+    }
+    // Active AND the role is one of the roles in the list.
+    function hasRole(roles) { return isActive() && profile().role in roles; }
+
+    // ---- users: you can read your own profile; only the manager reads everyone and writes ----
+    match /users/{uid} {
+      allow read: if hasRole(['manager']) || (signedIn() && request.auth.uid == uid && resource.data.active == true);
+      allow create, update, delete: if hasRole(['manager']);
+    }
+
+    // ---- medicines ----
+    match /medicines/{id} {
+      allow read: if isActive();
+      // New medicine: assistant (receive from supplier), accountant (supplier invoices), manager.
+      allow create: if hasRole(['assistant', 'accountant', 'manager']) && request.resource.data.qty >= 0;
+      // Quantity changes. Stock can never go below 0.
+      //  - assistant / accountant / manager: receive stock, withdraw, sell (any field)
+      //  - pharmacist: only the qty field, and only DOWN (a sale)
+      allow update: if request.resource.data.qty >= 0 && (
+        hasRole(['assistant', 'accountant', 'manager'])
+        || (hasRole(['pharmacist'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['qty'])
+            && request.resource.data.qty <= resource.data.qty)
+      );
+      allow delete: if hasRole(['manager']);
+    }
+
+    // ---- sales ----
+    match /sales/{id} {
+      allow read: if isActive();
+      // Sales are created by pharmacist / assistant (deliveries) / manager.
+      allow create: if hasRole(['pharmacist', 'assistant', 'manager']);
+      // "Mark collected": pharmacist or manager, only on a pending order, only these three fields.
+      allow update: if hasRole(['pharmacist', 'manager'])
+        && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'closedAt', 'closedBy']);
+      allow delete: if false;   // invoices are never deleted
+    }
+
+    // ---- damaged & expired log: written by the accountant (Expiry page) and the manager ----
+    match /damagedLog/{id} {
+      allow read: if isActive();
+      allow create: if hasRole(['accountant', 'manager']);
+      allow update, delete: if false;
+    }
+
+    // ---- invoice counter: only the roles that can sell, and it may only go up by exactly 1 ----
+    match /counters/{id} {
+      allow read: if isActive();
+      allow create: if hasRole(['pharmacist', 'assistant', 'manager']);
+      allow update: if hasRole(['pharmacist', 'assistant', 'manager'])
+        && request.resource.data.next == resource.data.next + 1;
+    }
+  }
+}

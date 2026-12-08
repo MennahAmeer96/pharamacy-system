@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Users · PharmaDesk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <p class="date" id="today"></p>
+          <h1>Users &amp; roles</h1>
+          <p>Each account sees only the pages its role allows.</p>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="col">
+          <!-- Accounts table -->
+          <section class="card">
+            <div class="card-head"><h2>Accounts</h2><span class="count" id="active-count"></span></div>
+            <div id="users-table"></div>
+          </section>
+
+          <!-- Permissions grid (built from the page list in auth.js) -->
+          <section class="card">
+            <div class="card-head"><h2>Permissions</h2><span class="count">BY ROLE</span></div>
+            <div id="permissions-table"></div>
+          </section>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 20px;" class="side-card">
+          <!-- Add user -->
+          <section class="card">
+            <div class="card-head"><h2>Add user</h2></div>
+            <form id="add-form" style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="field"><label for="u-username">Username</label>
+                <input id="u-username" type="text" placeholder="karim" autocomplete="off" required></div>
+              <div class="field"><label for="u-fullname">Full name</label>
+                <input id="u-fullname" type="text" placeholder="Karim Nabil" required></div>
+              <div class="field"><label for="u-password">Password</label>
+                <input id="u-password" type="password" placeholder="At least 6 characters" autocomplete="new-password" required></div>
+              <div class="field"><label for="u-role">Role</label>
+                <select id="u-role">
+                  <option value="pharmacist">Pharmacist</option>
+                  <option value="assistant">Assistant</option>
+                  <option value="accountant">Accountant</option>
+                  <option value="manager">Manager</option>
+                </select></div>
+              <p class="small-note">Passwords are stored hashed (Firebase Authentication)</p>
+              <div id="add-alert"></div>
+              <button class="btn btn-primary btn-block" type="submit">Create user</button>
+            </form>
+          </section>
+
+          <!-- Edit user (appears when you press Edit in the table) -->
+          <section class="card hidden" id="edit-card">
+            <div class="card-head"><h2>Edit user</h2><span class="mono muted" id="edit-username"></span></div>
+            <form id="edit-form" style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="field"><label for="e-role">Role</label>
+                <select id="e-role">
+                  <option value="pharmacist">Pharmacist</option>
+                  <option value="assistant">Assistant</option>
+                  <option value="accountant">Accountant</option>
+                  <option value="manager">Manager</option>
+                </select></div>
+              <div class="field"><label for="e-active">Account status</label>
+                <select id="e-active">
+                  <option value="true">Active</option>
+                  <option value="false">Deactivated (cannot log in)</option>
+                </select></div>
+              <div id="edit-alert"></div>
+              <div class="row-actions">
+                <button class="btn btn-primary" type="submit">Save</button>
+                <button class="btn btn-secondary" type="button" id="edit-cancel">Cancel</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/users.js"></script>
+</body>
+</html>
